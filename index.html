@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cursor Story</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  overflow: hidden;
+  font-family: "Segoe UI", sans-serif;
+  color: white;
+  cursor: none;
+}
+
+/* Custom Cursor */
+#cursor {
+  position: fixed;
+  width: 15px;
+  height: 15px;
+  background: #ff006e;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s;
+}
+
+/* Trail */
+.trail {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Story Text */
+#story {
+  position: absolute;
+  width: 100%;
+  top: 40%;
+  text-align: center;
+  font-size: 24px;
+  transition: 0.5s;
+}
+</style>
+</head>
+
+<body>
+
+<div id="cursor"></div>
+<div id="story">Move... I’m watching you.</div>
+
+<script>
+const cursor = document.getElementById("cursor");
+const story = document.getElementById("story");
+
+let moveCount = 0;
+
+document.addEventListener("mousemove", (e) => {
+  cursor.style.left = e.clientX + "px";
+  cursor.style.top = e.clientY + "px";
+
+  moveCount++;
+
+  // Trail effect
+  const trail = document.createElement("div");
+  trail.className = "trail";
+  trail.style.left = e.clientX + "px";
+  trail.style.top = e.clientY + "px";
+  document.body.appendChild(trail);
+
+  setTimeout(() => {
+    trail.remove();
+  }, 500);
+
+  updateStory();
+});
+
+function updateStory() {
+  if (moveCount < 50) {
+    story.innerText = "Move... I’m watching you.";
+  } 
+  else if (moveCount < 150) {
+    story.innerText = "You move a lot. Nervous?";
+  } 
+  else if (moveCount < 300) {
+    story.innerText = "You don’t like staying still, do you?";
+  } 
+  else if (moveCount < 500) {
+    story.innerText = "I can predict where you’ll go next.";
+  } 
+  else {
+    story.innerText = "Stop. Let me take control.";
+    document.body.style.filter = "invert(1)";
+  }
+}
+</script>
+
+</body>
+</html>
